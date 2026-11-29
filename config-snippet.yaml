@@ -4,6 +4,8 @@
 # 纯域名或纯 IP 的组（含公共 geo 备份）使用 mrs。
 # 同组若使用 mrs，请同时引用 domain/组名.mrs 与 ipcidr/组名.mrs。
 # copilot 必须在 github 之前。
+# vpn-by-google 必须在 youtube、google 之前。
+# 所有更具体的 rule-providers 先匹配；然后是 cn-domain、cn-ip，再是 gfw-common，最后是 MATCH（🐟 漏网之鱼）。
 
 rule-providers:
   stun-webrtc:
@@ -46,22 +48,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/private-ip.mrs
     path: "./rule_provider/private_ip"
 
-  cn-domain:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/cn-domain.mrs
-    path: "./rule_provider/cn_domain"
-
-  cn-ip:
-    type: http
-    interval: 86400
-    behavior: ipcidr
-    format: mrs
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/cn-ip.mrs
-    path: "./rule_provider/cn_ip"
-
   valve-cn:
     type: http
     interval: 86400
@@ -94,6 +80,30 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/apple-intelligence.mrs
     path: "./rule_provider/apple_intelligence"
 
+  apple-news:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/apple-news.mrs
+    path: "./rule_provider/apple_news"
+
+  apple-tv:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/apple-tv.mrs
+    path: "./rule_provider/apple_tv"
+
+  apple-music:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/apple-music.mrs
+    path: "./rule_provider/apple_music"
+
   apns:
     type: http
     interval: 86400
@@ -117,6 +127,14 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/apple.yaml
     path: "./rule_provider/apple"
+
+  notability:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/notability.mrs
+    path: "./rule_provider/notability"
 
   x:
     type: http
@@ -222,14 +240,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/vpn-by-google.mrs
     path: "./rule_provider/vpn_by_google"
 
-  google-cn:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/google-cn.mrs
-    path: "./rule_provider/google_cn"
-
   youtube:
     type: http
     interval: 86400
@@ -245,14 +255,6 @@ rule-providers:
     format: yaml
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/google.yaml
     path: "./rule_provider/google"
-
-  talkatone:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/talkatone.mrs
-    path: "./rule_provider/talkatone"
 
   discord:
     type: http
@@ -270,6 +272,22 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/twitch.mrs
     path: "./rule_provider/twitch"
 
+  cn-domain:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/cn-domain.mrs
+    path: "./rule_provider/cn_domain"
+
+  cn-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/cn-ip.mrs
+    path: "./rule_provider/cn_ip"
+
   gfw-common:
     type: http
     interval: 86400
@@ -283,15 +301,17 @@ rules:
   - RULE-SET,ads-trackers,REJECT
   - RULE-SET,private-domain,DIRECT
   - RULE-SET,private-ip,DIRECT,no-resolve
-  - RULE-SET,cn-domain,cn-domain
-  - RULE-SET,cn-ip,cn-ip,no-resolve
   - RULE-SET,valve-cn,valve-cn,no-resolve
   - RULE-SET,valve,valve,no-resolve
   - RULE-SET,apple-private-relay,🍎 apple-private-relay
   - RULE-SET,apple-intelligence,🍎 apple-intelligence
+  - RULE-SET,apple-news,🍎 apple-news
+  - RULE-SET,apple-tv,🍎 apple-tv
+  - RULE-SET,apple-music,🍎 apple-music
   - RULE-SET,apns,🍎 apns
   - RULE-SET,apple-cn,🍎 apple-cn
   - RULE-SET,apple,🍎 apple
+  - RULE-SET,notability,notability
   - RULE-SET,x,x,no-resolve
   - RULE-SET,telegram,📲 Telegram,no-resolve
   - RULE-SET,meta,meta,no-resolve
@@ -305,11 +325,11 @@ rules:
   - RULE-SET,microsoft-cn,microsoft-cn,no-resolve
   - RULE-SET,microsoft,microsoft,no-resolve
   - RULE-SET,vpn-by-google,🍀 VPN by Google,no-resolve
-  - RULE-SET,google-cn,🍀 google-cn,no-resolve
   - RULE-SET,youtube,📹 youtube,no-resolve
   - RULE-SET,google,🍀 Google,no-resolve
-  - RULE-SET,talkatone,talkatone,no-resolve
   - RULE-SET,discord,discord,no-resolve
   - RULE-SET,twitch,twitch,no-resolve
+  - RULE-SET,cn-domain,cn-domain
+  - RULE-SET,cn-ip,cn-ip,no-resolve
   - RULE-SET,gfw-common,gfw-common,no-resolve
   - MATCH,🐟 漏网之鱼

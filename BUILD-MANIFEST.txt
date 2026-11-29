@@ -1,5 +1,5 @@
 本清单记录仓库各规则组的规模快照。
-快照日期：2026-11-23（America/Los_Angeles）
+快照日期：2026-11-28（America/Los_Angeles）
 
 - stun-webrtc: classical=27 lines, domain=11, ipcidr=0, skipped=0
 - ads-trackers: classical=367 lines, domain=348, ipcidr=1, skipped=0
@@ -7,9 +7,12 @@
 - valve: classical=70 lines, domain=43, ipcidr=15, skipped=0
 - apple-private-relay: classical=13 lines, domain=3, ipcidr=0, skipped=0
 - apple-intelligence: classical=21 lines, domain=8, ipcidr=0, skipped=0
+- apple-news: classical=18 lines, domain=2, ipcidr=0, skipped=0
+- apple-tv: classical=15 lines, domain=1, ipcidr=0, skipped=0
+- apple-music: classical=20 lines, domain=1, ipcidr=0, skipped=0
 - apns: classical=30 lines, domain=6, ipcidr=9, skipped=0
 - apple-cn: classical=99 lines, domain=63, ipcidr=0, skipped=0
-- apple: classical=48 lines, domain=21, ipcidr=10, skipped=1
+- apple: classical=50 lines, domain=21, ipcidr=10, skipped=1
 - x: classical=66 lines, domain=35, ipcidr=17, skipped=0
 - telegram: classical=38 lines, domain=14, ipcidr=14, skipped=0
 - meta: classical=170 lines, domain=38, ipcidr=120, skipped=0
@@ -22,10 +25,9 @@
 - onedrive: classical=40 lines, domain=18, ipcidr=0, skipped=1
 - microsoft-cn: classical=194 lines, domain=100, ipcidr=67, skipped=0
 - microsoft: classical=227 lines, domain=125, ipcidr=83, skipped=0
-- google-cn: classical=31 lines, domain=16, ipcidr=0, skipped=0
 - youtube: classical=193 lines, domain=176, ipcidr=0, skipped=0
-- google: classical=656 lines, domain=244, ipcidr=395, skipped=0
-- talkatone: classical=14 lines, domain=5, ipcidr=0, skipped=0
+- google: classical=674 lines, domain=257, ipcidr=395, skipped=0
+- notability: classical=18 lines, domain=2, ipcidr=0, skipped=0
 - discord: classical=33 lines, domain=23, ipcidr=0, skipped=0
 - twitch: classical=15 lines, domain=8, ipcidr=0, skipped=0
 - gfw-common: classical=142 lines, domain=133, ipcidr=0, skipped=0

@@ -1,15 +1,17 @@
 # mihomo / Clash Meta rule-provider: Apple（其余官方产品域与官方 IP 空间）
 # 公司级兜底：官方产品域，以及 101555 写明的 Apple IPv4 空间 17.0.0.0/8 与 IPv6 汇总段，
-# 另含 AS714 中落在上述官方短名单之外的聚合前缀。主来源：https://support.apple.com/en-us/101555 。
+# 另含 AS714 中落在上述官方短名单之外的聚合前缀。主来源：https://support.apple.com/zh-cn/101555
+# （英文页 https://support.apple.com/en-us/101555 内容相同；发布日期 2026-08-07）。
 # 下列更细的组见对应文件，本文件不重复那些主机：
 #   apple-private-relay.yaml（Private Relay 入口）、apple-intelligence.yaml（Apple Intelligence / PCC / Siri 搜索）、
+#   apple-news.yaml（Apple News 官方站点）、apple-tv.yaml（Apple TV 官方站点）、apple-music.yaml（Apple Music 官方站点与 API/SDK 后缀）、
 #   apns.yaml（*.push.apple.com 与 APNs 证书门户、102266 专用网段）、
 #   apple-cn.yaml（apple.com.cn、icloud.com.cn、apzones.com 等中国大陆专属域）。
-# 请把上述四组排在本文件之前，否则 DOMAIN-SUFFIX,apple.com / icloud.com 或 17.0.0.0/8 会先命中兜底策略。
+# 请把上述各组排在本文件之前，否则 DOMAIN-SUFFIX,apple.com / icloud.com 或 17.0.0.0/8 会先命中兜底策略。
 # 切勿使用 Private Relay egress-ip-ranges.csv。本文件含 17.0.0.0/8，会覆盖 APNs 等更小网段，这是有意的兜底。
-# 抓取日期：2026-11-14（America/Los_Angeles）。
+# 抓取日期：2026-11-28（America/Los_Angeles）。
 payload:
-  # 其余官方产品与服务域（中国大陆专属后缀见 apple-cn.yaml）
+  # 其余官方产品与服务域（中国大陆专属后缀见 apple-cn.yaml；News / TV / Music 官方站点见对应专用组）
   - DOMAIN-SUFFIX,apple.com
   - DOMAIN-SUFFIX,icloud.com
   - DOMAIN-SUFFIX,icloud-content.com
@@ -23,13 +25,13 @@ payload:
   - DOMAIN-SUFFIX,itunes.com
   - DOMAIN-SUFFIX,appleschoolcontent.com
   - DOMAIN-SUFFIX,axm-usercontent-apple.com
-  - DOMAIN-SUFFIX,apple.news
   - DOMAIN-SUFFIX,me.com
   - DOMAIN-SUFFIX,mac.com
   - DOMAIN-SUFFIX,shazam.com
-  # 不在上述后缀内的官方主机（Associated Domains 等；PCC 中转见 apple-intelligence.yaml）
+  # 不在上述后缀内的官方主机（Associated Domains、101555 运营商更新 CNAME；PCC 中转见 apple-intelligence.yaml）
   - DOMAIN,token.safebrowsing.apple
   - DOMAIN,app-site-association.networking.apple
+  - DOMAIN,appldnld.apple.com.edgesuite.net
 
   # 还包括可在 QuixoticHeart/rule-set（ruleset 6864f3e1116f，2026-11-14）中核验的官方域：
   - DOMAIN,tv.applemusic.com

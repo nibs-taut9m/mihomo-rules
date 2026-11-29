@@ -3,7 +3,7 @@
 
 这份规则集按软路由 mihomo 配置里用到的 rule-providers 整理，发布在 [nibs-taut9m/mihomo-rules](https://github.com/nibs-taut9m/mihomo-rules)。
 
-快照日期：2026-11-23（America/Los_Angeles）
+快照日期：2026-11-28（America/Los_Angeles）
 
 ## 目录
 
@@ -39,7 +39,9 @@ mihomo 的 `.mrs` 目前只支持 `domain` 和 `ipcidr`，不支持 `classical`�
 
 - `copilot` 必须写在 `github` 前面，否则 Copilot 专用主机会被 GitHub 后缀规则提前匹配。
 - `-cn` 组默认走 DIRECT。
-- `vpn-by-google` 必须写在 `google-cn`、`youtube`、`google` 前面。
+- `vpn-by-google` 必须写在 `youtube`、`google` 前面。
+- 所有更具体的规则组先匹配；然后是 `cn-domain`、`cn-ip`，再是 `gfw-common`，最后是 `MATCH`（🐟 漏网之鱼）。
+- Apple 更细的组须写在 `apple` 前面，建议顺序：`apple-private-relay`、`apple-intelligence`、`apple-news`、`apple-tv`、`apple-music`、`apns`、`apple-cn`、`apple`。
 - `stun-webrtc`、`ads-trackers` 建议保持在最前并 REJECT。
 - 引用示例（把仓库名按实际情况替换；下列默认仓库名为 `mihomo-rules`，分支为 `main`）：
 
@@ -65,7 +67,7 @@ rule-providers:
 
 ## Shadowrocket
 
-`shadowrocket/` 提供与 mihomo 规则组同名的 `.list` 文件，由本仓库 2026-11-23（America/Los_Angeles） 快照转换而来，不是新的来源。列表只含匹配条件，不含 `PROXY` / `DIRECT` / `REJECT`；策略请在自己的 Shadowrocket 配置里指定。
+`shadowrocket/` 提供与 mihomo 规则组同名的 `.list` 文件，由本仓库 2026-11-28（America/Los_Angeles） 快照转换而来，不是新的来源。列表只含匹配条件，不含 `PROXY` / `DIRECT` / `REJECT`；策略请在自己的 Shadowrocket 配置里指定。
 
 引用地址（把组名换成实际文件名；分支为 `main`）：
 
@@ -83,15 +85,17 @@ RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowr
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/ads-trackers.list,REJECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/private-domain.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/private-ip.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/cn-domain.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/cn-ip.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/valve-cn.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/valve.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apple-private-relay.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apple-intelligence.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apple-news.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apple-tv.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apple-music.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apns.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apple-cn.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apple.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/notability.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/x.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/telegram.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/meta.list,PROXY
@@ -105,12 +109,12 @@ RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowr
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/microsoft-cn.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/microsoft.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/vpn-by-google.list,PROXY
-RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/google-cn.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/youtube.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/google.list,PROXY
-RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/talkatone.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/discord.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/twitch.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/cn-domain.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/cn-ip.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/gfw-common.list,PROXY
 FINAL,PROXY
 ```
@@ -120,6 +124,8 @@ FINAL,PROXY
 - `stun-webrtc`、`ads-trackers` 建议保持在最前并 REJECT。
 - `copilot` 必须写在 `github` 前面，否则 Copilot 专用主机会被 GitHub 后缀规则提前匹配。
 - `-cn` 组默认走 DIRECT。
-- `vpn-by-google` 必须写在 `google-cn`、`youtube`、`google` 前面。
+- `vpn-by-google` 必须写在 `youtube`、`google` 前面。
+- 所有更具体的规则组先匹配；然后是 `cn-domain`、`cn-ip`，再是 `gfw-common`，最后是 `MATCH`（🐟 漏网之鱼）。
+- Apple 更细的组须写在 `apple` 前面，建议顺序：`apple-private-relay`、`apple-intelligence`、`apple-news`、`apple-tv`、`apple-music`、`apns`、`apple-cn`、`apple`。
 
 `fakeipfilter-domain.list` 是公共 geo 备份的转换结果，对应 mihomo 里的 Fake-IP 过滤名单，不是默认分流规则；源名单中 29 条带中间通配符的条目无法用 Shadowrocket 的 DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD 忠实表达，已省略。

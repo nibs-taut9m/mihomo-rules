@@ -1,6 +1,6 @@
 # mihomo / Clash Meta rule-provider: VPN by Google（vpn-by-google）
 # 对应配置里的「VPN by Google」组。收录该服务的隧道与控制面域名，供单独分流。
-# 须排在 google-cn.yaml、youtube.yaml、google.yaml 之前，以免被更宽的 Google 组抢走。
+# 须排在 youtube.yaml、google.yaml 之前，以免被更宽的 Google 组抢走。
 #
 # 官方产品说明：https://support.google.com/pixelphone/answer/2819573
 # （Pixel 内置 VPN by Google。已于 2024-06 停用的 Google One VPN 使用同一隧道域。）

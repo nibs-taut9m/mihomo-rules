@@ -1,6 +1,6 @@
 # 本文件是 apple 的域名子集，供 behavior: domain、format: mrs 使用。
 # 完整规则（含 IP 与无法写入 mrs 的条目）见 classical/apple.yaml，behavior: classical，format: yaml。
-# 快照日期：2026-11-14（America/Los_Angeles）
+# 快照日期：2026-11-28（America/Los_Angeles）
 
 payload:
   - '+.apple.com'
@@ -16,11 +16,11 @@ payload:
   - '+.itunes.com'
   - '+.appleschoolcontent.com'
   - '+.axm-usercontent-apple.com'
-  - '+.apple.news'
   - '+.me.com'
   - '+.mac.com'
   - '+.shazam.com'
   - 'token.safebrowsing.apple'
   - 'app-site-association.networking.apple'
+  - 'appldnld.apple.com.edgesuite.net'
   - 'tv.applemusic.com'
   - '+.appsto.re'

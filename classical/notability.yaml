@@ -1,0 +1,18 @@
+# mihomo / Clash Meta rule-provider: Notability（Ginger Labs, Inc.）
+# 只收录 Ginger Labs / Notability 第一方官方站点、支持文档与状态页域名。未发现官方公布的
+# 客户端目的 IP/CIDR，也未发现第一方公开的应用同步 API / CDN 主机清单，故仅域名。
+# 来源（抓取于 2026-11-28，America/Los_Angeles）：
+#   - 官方网站 https://notability.com/ （条款 https://notability.com/terms 、
+#     隐私政策 https://notability.com/privacy 、子处理方 https://notability.com/subprocessors）
+#   - 官方状态页 https://status.notability.com/ （status.notability.com 落在 notability.com 后缀下）
+#   - 公司站点 https://www.gingerlabs.com/ 会重定向到 https://notability.com/ ，条款中写明通知发布于
+#     https://www.gingerlabs.com/ ；官方帮助中心 https://support.gingerlabs.com/
+#     （由官网首页链接）。jobs.gingerlabs.com 等子域同样落在 gingerlabs.com 后缀下。
+# 明确不收录：子处理方或页面上出现的第三方主机（Stripe、SendGrid、Cloudflare 通用域、
+# Intercom、Statuspage CDN、CloudFront 随机主机、分析/广告标签等），以免把过宽的第三方域写入本组。
+# 缺口：官方未公布 Notability 应用同步/API/存储的专用主机名（DPA 只写生产环境使用 Google Cloud 与 Cloudflare，
+# 没有给出主机）。本组因此不包含这些后端，可能无法单独分流应用同步流量。
+# 抓取日期：2026-11-28（America/Los_Angeles）。
+payload:
+  - DOMAIN-SUFFIX,notability.com
+  - DOMAIN-SUFFIX,gingerlabs.com

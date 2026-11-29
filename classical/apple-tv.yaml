@@ -1,0 +1,15 @@
+# mihomo / Clash Meta rule-provider: Apple TV
+# 只收录有第一方官方出处的 Apple TV 站点，供该服务单独分流。
+# 101555（https://support.apple.com/zh-cn/101555 与 https://support.apple.com/en-us/101555）
+# 并未单列 Apple TV+ / Apple TV app 的流媒体专用主机。sylvan.apple.com 在 101555 中的说明是
+# “Aerial screen savers and wallpaper”，不是 Apple TV 订阅流媒体，仍由 apple.com 后缀落在 apple.yaml。
+# 收录的官方站点：
+#   - tv.apple.com：Apple 官方 Apple TV 网页端（“watch on tv.apple.com”），
+#     https://tv.apple.com/
+# 产品介绍页 https://www.apple.com/apple-tv/ 只是 www.apple.com 的路径，不把 www.apple.com 写入本组。
+# 未把第三方规则集中的 play-edge.itunes.apple.com、hls.itunes.apple.com、tv.applemusic.com 等写入本组
+# （无第一方主机清单）。tv.applemusic.com 仍留在 apple.yaml（原有交叉核验条目，未发现第一方依据可搬迁）。
+# 本文件须排在 apple.yaml 之前。
+# 抓取日期：2026-11-28（America/Los_Angeles）。
+payload:
+  - DOMAIN-SUFFIX,tv.apple.com
