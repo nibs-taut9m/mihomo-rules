@@ -1,6 +1,6 @@
 # 本文件是 apple 的 IP 子集，供 behavior: ipcidr、format: mrs 使用。
 # 完整规则见 classical/apple.yaml，behavior: classical，format: yaml。
-# 快照日期：2026-11-14（America/Los_Angeles）
+# 快照日期：2026-11-28（America/Los_Angeles）
 
 payload:
   - '17.0.0.0/8'

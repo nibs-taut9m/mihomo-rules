@@ -1,0 +1,7 @@
+# 本文件是 notability 的域名子集，供 behavior: domain、format: mrs 使用。
+# 完整规则（含 IP 与无法写入 mrs 的条目）见 classical/notability.yaml，behavior: classical，format: yaml。
+# 快照日期：2026-11-28（America/Los_Angeles）
+
+payload:
+  - '+.notability.com'
+  - '+.gingerlabs.com'

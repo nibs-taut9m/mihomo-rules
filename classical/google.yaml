@@ -1,8 +1,10 @@
 # mihomo / Clash Meta rule-provider: Google（其余官方产品与官方 IP）
 # 覆盖 Search、Gmail、Drive、Maps、Play、Gemini、面向用户的 GCP/Firebase 常见后缀等。
 # 不含 YouTube 专用域（youtube.com、googlevideo.com、ytimg.com、youtubei.googleapis.com 等，见 youtube.yaml）、
-# VPN by Google 隧道域 g-tun.com（见 vpn-by-google.yaml），以及中国大陆官方域（见 google-cn.yaml）。
-# 请将上述三组排在本文件之前。
+# 以及 VPN by Google 隧道域 g-tun.com（见 vpn-by-google.yaml）。
+# 请将 vpn-by-google、youtube 排在本文件之前。
+# 原独立组 google-cn 已按要求并入本组：中国大陆官方域现在跟随 google 组策略（通常为 PROXY），
+# 不再单独走 DIRECT。google.cn / googleapis.cn / gstatic.cn 原本已在本组，其余原 google-cn 后缀见下方专节。
 # 国家/地区域名来自官方 https://www.google.com/supported_domains
 # IP：官方 goog.json 减去 cloud.json（避免把 Google Cloud 客户地址算进来）。
 # goog.json / cloud.json creationTime=2026-11-13T18:09:05.740286。
@@ -10,7 +12,7 @@
 # 注意：DOMAIN-SUFFIX,google.com 仍能匹配 stun.l.google.com，须把 stun-webrtc 规则放在本组之前。
 # 可分离的广告/统计域（google-analytics、doubleclick、googlesyndication 等）在 ads-trackers.yaml。
 # appspot.com / run.app / web.app / firebaseapp.com 也承载第三方客户应用，可能误匹配。
-# 抓取日期：2026-11-14（America/Los_Angeles）。
+# 抓取日期：2026-11-28（America/Los_Angeles）。
 payload:
   # 官方 supported_domains（含 google.com 及各国 ccTLD）
   - DOMAIN-SUFFIX,google.com
@@ -238,6 +240,20 @@ payload:
   - DOMAIN-SUFFIX,crashlytics.com
   - DOMAIN-SUFFIX,gstatic.cn
   - DOMAIN-SUFFIX,googleapis.cn
+  # 原 google-cn 组并入的中国大陆官方域（将跟随 google 组策略，通常为 PROXY，不再单独 DIRECT）
+  - DOMAIN-SUFFIX,g.cn
+  - DOMAIN-SUFFIX,googleapis-cn.com
+  - DOMAIN-SUFFIX,gstatic-cn.com
+  - DOMAIN-SUFFIX,gstaticcnapps.cn
+  - DOMAIN-SUFFIX,googleapps-cn.com
+  - DOMAIN-SUFFIX,googlecnapps.cn
+  - DOMAIN-SUFFIX,gkecnapps.cn
+  - DOMAIN-SUFFIX,ggpht.cn
+  - DOMAIN-SUFFIX,gvt1-cn.com
+  - DOMAIN-SUFFIX,gvt2-cn.com
+  - DOMAIN-SUFFIX,recaptcha-cn.net
+  - DOMAIN-SUFFIX,googleflights-cn.net
+  - DOMAIN-SUFFIX,qiao-cn.com
   - DOMAIN-SUFFIX,deepmind.com
   - DOMAIN-SUFFIX,waze.com
   - DOMAIN-SUFFIX,nest.com

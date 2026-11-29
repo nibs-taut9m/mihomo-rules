@@ -1,0 +1,18 @@
+# mihomo / Clash Meta rule-provider: Apple News
+# 只收录有第一方官方出处的 Apple News 站点，供该服务单独分流。
+# 101555（https://support.apple.com/zh-cn/101555 与 https://support.apple.com/en-us/101555）
+# 并未单列 Apple News 专用主机；“News”仅出现在 *.smoot.apple.com 的搜索说明中，
+# 该通配已在 apple-intelligence.yaml，本组不重复。
+# 收录的官方站点：
+#   - apple.news：Apple News 官方短链/入口，页面标题为 “Apple News”，版权为 Apple Inc.
+#     https://apple.news/
+#   - news.apple.com：Apple News 官方主机，同样标注 “Apple News” / Apple Inc.
+#     https://news.apple.com/
+# 产品介绍页 https://www.apple.com/apple-news/ 只是 www.apple.com 的路径，不把 www.apple.com 写入本组。
+# 未把第三方规则集中的 news-assets.apple.com 等主机写入本组（无第一方主机清单）；
+# 它们仍由 DOMAIN-SUFFIX,apple.com 落在更靠后的 apple.yaml。
+# 本文件须排在 apple.yaml 之前。
+# 抓取日期：2026-11-28（America/Los_Angeles）。
+payload:
+  - DOMAIN-SUFFIX,apple.news
+  - DOMAIN-SUFFIX,news.apple.com

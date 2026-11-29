@@ -1,0 +1,20 @@
+# mihomo / Clash Meta rule-provider: Apple Music
+# 只收录有第一方官方出处的 Apple Music 站点与 API/SDK 后缀，供该服务单独分流。
+# 101555（https://support.apple.com/zh-cn/101555 与 https://support.apple.com/en-us/101555）
+# 并未单列 Apple Music 流媒体专用主机；“music”出现在 *.itunes.apple.com / *.apps.apple.com /
+# *.mzstatic.com 的商店内容说明，以及 *.smoot.apple.com 的搜索说明中。这些是共享域，
+# 仍留在 apple.yaml / apple-intelligence.yaml，不搬入本组。
+# 收录的官方后缀 DOMAIN-SUFFIX,music.apple.com 覆盖：
+#   - music.apple.com：官方 Apple Music 网页端，https://music.apple.com/
+#   - api.music.apple.com：Apple Music API 官方主机，见
+#     https://developer.apple.com/documentation/applemusicapi/generating-developer-tokens
+#     （官方示例 curl https://api.music.apple.com/v1/test）
+#   - js-cdn.music.apple.com：MusicKit on the Web 官方文档与 SDK，
+#     https://developer.apple.com/documentation/musickitjs 会重定向至
+#     https://js-cdn.music.apple.com/musickit/v3/docs/index.html
+# 产品介绍页 https://www.apple.com/apple-music/ 只是 www.apple.com 的路径，不把 www.apple.com 写入本组。
+# 未把第三方规则集中的 audio-ssl.itunes.apple.com、streamingaudio.itunes.apple.com、musickit.net 等写入本组。
+# 本文件须排在 apple.yaml 之前。
+# 抓取日期：2026-11-28（America/Los_Angeles）。
+payload:
+  - DOMAIN-SUFFIX,music.apple.com
