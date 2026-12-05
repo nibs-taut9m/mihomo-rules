@@ -1,11 +1,31 @@
-# mihomo rule-providers 片段（不含主配置里的端口、密钥或节点）。
+# mihomo 配置片段（不含主配置里的端口、密钥或节点）。
 # 仓库按 nibs-taut9m/mihomo-rules、分支 main 填写；若仓库名或默认分支不同，请替换 URL。
-# 混合了域名和 IP 的组使用 classical YAML，因为 mrs 不支持 classical。
-# 纯域名或纯 IP 的组（含公共 geo 备份）使用 mrs。
-# 同组若使用 mrs，请同时引用 domain/组名.mrs 与 ipcidr/组名.mrs。
-# copilot 必须在 github 之前。
-# vpn-by-google 必须在 youtube、google 之前。
-# 所有更具体的 rule-providers 先匹配；然后是 cn-domain、cn-ip，再是 gfw-common，最后是 MATCH（🐟 漏网之鱼）。
+# 域名与 IP 分开引用：先匹配各产品的 domain 规则，再匹配 ipcidr。
+# 一条 classical RULE-SET 把域名和 IP 绑在一起时，排在前面的 x / meta 会用 IP-CIDR
+# 命中 TikTok。tiktokcdn-us.com 等经常落在 Akamai / Fastly，不在 bytedance 官方网段里，
+# 也不能把这些 CDN 网段写进 bytedance。域名规则必须排在 x / meta 的 IP 之前。
+# 只更新远程规则文件不够。MetaCube 本地要换成下面的规则顺序，并打开 sniffer。
+# mrs 写不进 DOMAIN-KEYWORD。apple.com.edgekey.net 与 -my.sharepoint.com 在规则里内联。
+# 完整名单仍在 classical/组名.yaml。domain/ 与 ipcidr/ 是其子集。
+# copilot 必须在 github 之前。vpn-by-google 必须在 youtube、google 之前。
+# Apple 更细的组须在 apple 之前。stun-webrtc、ads-trackers 保持最前并 REJECT。
+# private-domain / private-ip 走 DIRECT，但 198.18.0.0/15（常见 Fake-IP）不能 DIRECT。
+# 更具体的组先匹配；然后是 cn-domain、cn-ip，再是 gfw-common，最后是 MATCH（🐟 漏网之鱼）。
+
+# 软路由日志里的主机名经常只是嗅探到的 SNI。override-destination 为 false 时，
+# 规则仍按真实目的 IP 匹配，CDN 地址会掉进先写的 x / meta IP-CIDR。
+# 设为 true 后，用嗅探到的主机名做规则匹配（mihomo 1.19：全局项，sniff 里可再按协议覆盖）。
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports: [443, 8443]
+    HTTP:
+      ports: [80, 8080-8880]
+    QUIC:
+      ports: [443, 8443]
 
 rule-providers:
   stun-webrtc:
@@ -16,14 +36,23 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/stun-webrtc.mrs
     path: "./rule_provider/stun_webrtc"
 
-  ads-trackers:
+  ads-trackers-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/ads-trackers.yaml
-    path: "./rule_provider/ads_trackers"
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/ads-trackers.mrs
+    path: "./rule_provider/ads_trackers_domain"
 
+  ads-trackers-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/ads-trackers.mrs
+    path: "./rule_provider/ads_trackers_ip"
+
+  # 仅供 dns.fake-ip-filter 引用，不要放进 rules。
   fakeipfilter-domain:
     type: http
     interval: 86400
@@ -40,6 +69,7 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/private-domain.mrs
     path: "./rule_provider/private_domain"
 
+  # MetaCubeX geoip private 的原样备份，含 198.18.0.0/15。不要改 upstream/ 里的官方副本。
   private-ip:
     type: http
     interval: 86400
@@ -56,13 +86,21 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/valve-cn.mrs
     path: "./rule_provider/valve_cn"
 
-  valve:
+  valve-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/valve.yaml
-    path: "./rule_provider/valve"
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/valve.mrs
+    path: "./rule_provider/valve_domain"
+
+  valve-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/valve.mrs
+    path: "./rule_provider/valve_ip"
 
   apple-private-relay:
     type: http
@@ -104,13 +142,21 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/apple-music.mrs
     path: "./rule_provider/apple_music"
 
-  apns:
+  apns-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/apns.yaml
-    path: "./rule_provider/apns"
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/apns.mrs
+    path: "./rule_provider/apns_domain"
+
+  apns-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/apns.mrs
+    path: "./rule_provider/apns_ip"
 
   apple-cn:
     type: http
@@ -120,13 +166,21 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/apple-cn.mrs
     path: "./rule_provider/apple_cn"
 
-  apple:
+  apple-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/apple.yaml
-    path: "./rule_provider/apple"
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/apple.mrs
+    path: "./rule_provider/apple_domain"
+
+  apple-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/apple.mrs
+    path: "./rule_provider/apple_ip"
 
   notability:
     type: http
@@ -136,37 +190,69 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/notability.mrs
     path: "./rule_provider/notability"
 
-  x:
+  bytedance-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/x.yaml
-    path: "./rule_provider/x"
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/bytedance.mrs
+    path: "./rule_provider/bytedance_domain"
 
-  telegram:
+  bytedance-ip:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/telegram.yaml
-    path: "./rule_provider/telegram"
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/bytedance.mrs
+    path: "./rule_provider/bytedance_ip"
 
-  meta:
+  x-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/meta.yaml
-    path: "./rule_provider/meta"
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/x.mrs
+    path: "./rule_provider/x_domain"
 
-  bytedance:
+  x-ip:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/bytedance.yaml
-    path: "./rule_provider/bytedance"
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/x.mrs
+    path: "./rule_provider/x_ip"
+
+  telegram-domain:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/telegram.mrs
+    path: "./rule_provider/telegram_domain"
+
+  telegram-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/telegram.mrs
+    path: "./rule_provider/telegram_ip"
+
+  meta-domain:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/meta.mrs
+    path: "./rule_provider/meta_domain"
+
+  meta-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/meta.mrs
+    path: "./rule_provider/meta_ip"
 
   crypto:
     type: http
@@ -184,53 +270,93 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/copilot.mrs
     path: "./rule_provider/copilot"
 
-  github:
+  github-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/github.yaml
-    path: "./rule_provider/github"
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/github.mrs
+    path: "./rule_provider/github_domain"
 
-  anthropic:
+  github-ip:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/anthropic.yaml
-    path: "./rule_provider/anthropic"
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/github.mrs
+    path: "./rule_provider/github_ip"
 
-  openai:
+  anthropic-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/openai.yaml
-    path: "./rule_provider/openai"
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/anthropic.mrs
+    path: "./rule_provider/anthropic_domain"
+
+  anthropic-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/anthropic.mrs
+    path: "./rule_provider/anthropic_ip"
+
+  openai-domain:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/openai.mrs
+    path: "./rule_provider/openai_domain"
+
+  openai-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/openai.mrs
+    path: "./rule_provider/openai_ip"
 
   onedrive:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/onedrive.yaml
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/onedrive.mrs
     path: "./rule_provider/onedrive"
 
-  microsoft-cn:
+  microsoft-cn-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/microsoft-cn.yaml
-    path: "./rule_provider/microsoft_cn"
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/microsoft-cn.mrs
+    path: "./rule_provider/microsoft_cn_domain"
 
-  microsoft:
+  microsoft-cn-ip:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/microsoft.yaml
-    path: "./rule_provider/microsoft"
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/microsoft-cn.mrs
+    path: "./rule_provider/microsoft_cn_ip"
+
+  microsoft-domain:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/microsoft.mrs
+    path: "./rule_provider/microsoft_domain"
+
+  microsoft-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/microsoft.mrs
+    path: "./rule_provider/microsoft_ip"
 
   vpn-by-google:
     type: http
@@ -248,13 +374,21 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/youtube.mrs
     path: "./rule_provider/youtube"
 
-  google:
+  google-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/google.yaml
-    path: "./rule_provider/google"
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/google.mrs
+    path: "./rule_provider/google_domain"
+
+  google-ip:
+    type: http
+    interval: 86400
+    behavior: ipcidr
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/google.mrs
+    path: "./rule_provider/google_ip"
 
   discord:
     type: http
@@ -298,37 +432,60 @@ rule-providers:
 
 rules:
   - RULE-SET,stun-webrtc,REJECT
-  - RULE-SET,ads-trackers,REJECT
+  - RULE-SET,ads-trackers-domain,REJECT
+  - RULE-SET,ads-trackers-ip,REJECT,no-resolve
   - RULE-SET,private-domain,DIRECT
-  - RULE-SET,private-ip,DIRECT,no-resolve
+  # private-ip 备份含 198.18.0.0/15。这段也是常见 Fake-IP（mihomo 默认 198.18.0.1/16 落在其中）。
+  # 命中 DIRECT 时会去拨号 198.18.x.x，出现 i/o timeout。上游备份不改，本地用 NOT 排除。
+  # AND 规则本身不能再写 no-resolve；no-resolve 写在里面的 RULE-SET 和 IP-CIDR 上。
+  # 若启用了 fake-ip-range6，该前缀落在备份的 fc00::/7 里，把实际前缀按同样方式放进 NOT。
+  # 不要删整段 fc00::/7，那是局域网 ULA。
+  - AND,((RULE-SET,private-ip,no-resolve),(NOT,((IP-CIDR,198.18.0.0/15,no-resolve)))),DIRECT
+  # 产品域名。bytedance 在 x / meta 的 IP 之前（IP 规则见下方）。
   - RULE-SET,valve-cn,valve-cn,no-resolve
-  - RULE-SET,valve,valve,no-resolve
+  - RULE-SET,valve-domain,valve
   - RULE-SET,apple-private-relay,🍎 apple-private-relay
   - RULE-SET,apple-intelligence,🍎 apple-intelligence
   - RULE-SET,apple-news,🍎 apple-news
   - RULE-SET,apple-tv,🍎 apple-tv
   - RULE-SET,apple-music,🍎 apple-music
-  - RULE-SET,apns,🍎 apns
+  - RULE-SET,apns-domain,🍎 apns
   - RULE-SET,apple-cn,🍎 apple-cn
-  - RULE-SET,apple,🍎 apple
+  - RULE-SET,apple-domain,🍎 apple
+  - DOMAIN-KEYWORD,apple.com.edgekey.net,🍎 apple
   - RULE-SET,notability,notability
-  - RULE-SET,x,x,no-resolve
-  - RULE-SET,telegram,📲 Telegram,no-resolve
-  - RULE-SET,meta,meta,no-resolve
-  - RULE-SET,bytedance,🎵 bytedance,no-resolve
+  - RULE-SET,bytedance-domain,🎵 bytedance
+  - RULE-SET,x-domain,x
+  - RULE-SET,telegram-domain,📲 Telegram
+  - RULE-SET,meta-domain,meta
   - RULE-SET,crypto,🪙 crypto,no-resolve
   - RULE-SET,copilot,copilot,no-resolve
-  - RULE-SET,github,👨‍💻 github,no-resolve
-  - RULE-SET,anthropic,anthropic,no-resolve
-  - RULE-SET,openai,openai,no-resolve
-  - RULE-SET,onedrive,🐬 onedrive,no-resolve
-  - RULE-SET,microsoft-cn,microsoft-cn,no-resolve
-  - RULE-SET,microsoft,microsoft,no-resolve
+  - RULE-SET,github-domain,👨‍💻 github
+  - RULE-SET,anthropic-domain,anthropic
+  - RULE-SET,openai-domain,openai
+  - RULE-SET,onedrive,🐬 onedrive
+  - DOMAIN-KEYWORD,-my.sharepoint.com,🐬 onedrive
+  - RULE-SET,microsoft-cn-domain,microsoft-cn
+  - RULE-SET,microsoft-domain,microsoft
   - RULE-SET,vpn-by-google,🍀 VPN by Google,no-resolve
   - RULE-SET,youtube,📹 youtube,no-resolve
-  - RULE-SET,google,🍀 Google,no-resolve
+  - RULE-SET,google-domain,🍀 Google
   - RULE-SET,discord,discord,no-resolve
   - RULE-SET,twitch,twitch,no-resolve
+  # 产品 IP-CIDR。排在全部产品域名之后，避免地址段抢走别的组的主机名。
+  - RULE-SET,valve-ip,valve,no-resolve
+  - RULE-SET,apns-ip,🍎 apns,no-resolve
+  - RULE-SET,apple-ip,🍎 apple,no-resolve
+  - RULE-SET,bytedance-ip,🎵 bytedance,no-resolve
+  - RULE-SET,x-ip,x,no-resolve
+  - RULE-SET,telegram-ip,📲 Telegram,no-resolve
+  - RULE-SET,meta-ip,meta,no-resolve
+  - RULE-SET,github-ip,👨‍💻 github,no-resolve
+  - RULE-SET,anthropic-ip,anthropic,no-resolve
+  - RULE-SET,openai-ip,openai,no-resolve
+  - RULE-SET,microsoft-cn-ip,microsoft-cn,no-resolve
+  - RULE-SET,microsoft-ip,microsoft,no-resolve
+  - RULE-SET,google-ip,🍀 Google,no-resolve
   - RULE-SET,cn-domain,cn-domain
   - RULE-SET,cn-ip,cn-ip,no-resolve
   - RULE-SET,gfw-common,gfw-common,no-resolve
