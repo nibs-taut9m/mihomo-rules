@@ -13,15 +13,15 @@
 - `upstream/`：公共 geo 名单的原始备份（QuixoticHeart/rule-set、MetaCubeX/meta-rules-dat），保留官方文件名和二进制 mrs。
 - `shadowrocket/`：与上述规则组对应的 Shadowrocket `.list`（不含策略）。在配置里用 `RULE-SET` 引用，并自行指定 DIRECT / PROXY / REJECT。
 
-mihomo 的 `.mrs` 目前只支持 `domain` 和 `ipcidr`，不支持 `classical`。所以混合了域名和 IP 的组无法做成「一个 classical mrs」。这类组请二选一：
+mihomo 的 `.mrs` 目前只支持 `domain` 和 `ipcidr`，不支持 `classical`。混合组的完整名单仍在 `classical/组名.yaml`（Shadowrocket 列表也由此转换）。运行配置不要用一条 classical `RULE-SET` 把域名和 IP 绑在同一条顺序里：排在前面的组会先用 IP-CIDR 命中，后面组的域名没有机会。TikTok 的 `tiktokcdn-us.com` 等主机经常落在 Akamai / Fastly，不在 bytedance 的官方网段里；x、meta 的地址段若写在 bytedance 域名之前，连接会进 x 或 meta，而不是 🎵 bytedance。
 
-1. 推荐：直接用 `classical/组名.yaml`，一条 `RULE-SET` 即可，规则最完整。
-2. 若坚持用 mrs：同时引用 `domain/组名.mrs` 和 `ipcidr/组名.mrs`（没有 IP 的组只有前者）。
+推荐按 `config-snippet.yaml` 引用：
 
-下列条目无法写入 mrs，只存在于对应的 classical YAML：
-
-- apple: DOMAIN-KEYWORD,apple.com.edgekey.net
-- onedrive: DOMAIN-KEYWORD,-my.sharepoint.com
+1. 先引用 `domain/组名.mrs`（`behavior: domain`）。
+2. 各产品域名都匹配完之后，再引用 `ipcidr/组名.mrs`（`behavior: ipcidr`；没有 IP 的组跳过）。`bytedance` 的域名必须在 `x`、`meta` 的 IP 之前。
+3. 下面两条写不进 mrs，片段里按原策略内联：
+   - apple: DOMAIN-KEYWORD,apple.com.edgekey.net
+   - onedrive: DOMAIN-KEYWORD,-my.sharepoint.com
 
 ## 公共 geo 备份
 
@@ -43,27 +43,34 @@ mihomo 的 `.mrs` 目前只支持 `domain` 和 `ipcidr`，不支持 `classical`�
 - 所有更具体的规则组先匹配；然后是 `cn-domain`、`cn-ip`，再是 `gfw-common`，最后是 `MATCH`（🐟 漏网之鱼）。
 - Apple 更细的组须写在 `apple` 前面，建议顺序：`apple-private-relay`、`apple-intelligence`、`apple-news`、`apple-tv`、`apple-music`、`apns`、`apple-cn`、`apple`。
 - `stun-webrtc`、`ads-trackers` 建议保持在最前并 REJECT。
-- 引用示例（把仓库名按实际情况替换；下列默认仓库名为 `mihomo-rules`，分支为 `main`）：
+- 产品域名（`domain/`）先于各产品的 IP-CIDR（`ipcidr/`）。`bytedance` 域名写在 `x`、`meta` 的 IP 之前。只换远程规则文件、本地仍是「x → telegram → meta → bytedance」这种整组 classical 顺序时，TikTok 还会进 x 或 meta。
+- 软路由打开 sniffer，并设 `override-destination: true`（mihomo 1.19 写法在 `config-snippet.yaml`）。该项为 false 时，日志里的 SNI 往往不参与匹配，规则仍看真实目的 IP。不要把 Akamai / Fastly 网段补进 bytedance、x 或 meta。
+- `private-ip` 是 MetaCubeX geoip `private` 的原样备份（`upstream/` 与 `ipcidr/private-ip.*` 都保留 `198.18.0.0/15`）。这段也是常见 Fake-IP，mihomo 默认 `198.18.0.1/16` 落在其中。不要写 `RULE-SET,private-ip,DIRECT`，否则会直连 `198.18.x.x` 并 i/o timeout。片段用 `AND` / `NOT` 排除该段，其余私网地址仍 DIRECT。这是 MetaCube 本地规则，不是远程 provider 能单独完成的。若启用了 `fake-ip-range6`，该前缀落在备份里的 `fc00::/7` 内，把实际前缀同样放进 `NOT`；不要为了 Fake-IP 删掉整段 `fc00::/7`（局域网 ULA）。
+- 引用示例（把仓库名按实际情况替换；下列默认仓库名为 `mihomo-rules`，分支为 `main`）。域名规则在前，x 的 IP 在后：
 
 ```yaml
 rule-providers:
-  github:
+  bytedance-domain:
     type: http
     interval: 86400
-    behavior: classical
-    format: yaml
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/github.yaml
-    path: ./rule_provider/github
-  cn-ip:
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/bytedance.mrs
+    path: ./rule_provider/bytedance_domain
+  x-ip:
     type: http
     interval: 86400
     behavior: ipcidr
     format: mrs
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/cn-ip.mrs
-    path: ./rule_provider/cn_ip
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/x.mrs
+    path: ./rule_provider/x_ip
+
+rules:
+  - RULE-SET,bytedance-domain,🎵 bytedance
+  - RULE-SET,x-ip,x,no-resolve
 ```
 
-更完整的 `rule-providers` 和 `rules` 片段见 `config-snippet.yaml`。不要把带密钥的主配置上传到仓库。
+更完整的 `sniffer`、`rule-providers` 和 `rules` 片段见 `config-snippet.yaml`。不要把带密钥的主配置上传到仓库。在 MetaCube 里套用片段时，删掉原来的整组 classical `RULE-SET`（尤其是 x、meta、bytedance），改用片段里的域名规则和 IP 规则，并套用其中的 sniffer 与 private-ip 写法。
 
 ## Shadowrocket
 
@@ -96,10 +103,10 @@ RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowr
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apple-cn.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apple.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/notability.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/bytedance.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/x.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/telegram.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/meta.list,PROXY
-RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/bytedance.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/crypto.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/copilot.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/github.list,PROXY
@@ -127,5 +134,7 @@ FINAL,PROXY
 - `vpn-by-google` 必须写在 `youtube`、`google` 前面。
 - 所有更具体的规则组先匹配；然后是 `cn-domain`、`cn-ip`，再是 `gfw-common`，最后是 `MATCH`（🐟 漏网之鱼）。
 - Apple 更细的组须写在 `apple` 前面，建议顺序：`apple-private-relay`、`apple-intelligence`、`apple-news`、`apple-tv`、`apple-music`、`apns`、`apple-cn`、`apple`。
+- `bytedance` 写在 `x`、`meta` 前面。列表里同时有域名和 IP，后写的 TikTok 域名打不过先命中的 x / meta 地址段。telegram 仍紧挨 x、meta。
+- `private-ip.list` 仍是上游 geo 备份的转换，含 `198.18.0.0/15`。mihomo / MetaCube 不要对这段 DIRECT，用 `config-snippet.yaml` 里的 `AND` / `NOT`。
 
 `fakeipfilter-domain.list` 是公共 geo 备份的转换结果，对应 mihomo 里的 Fake-IP 过滤名单，不是默认分流规则；源名单中 29 条带中间通配符的条目无法用 Shadowrocket 的 DOMAIN / DOMAIN-SUFFIX / DOMAIN-KEYWORD 忠实表达，已省略。
