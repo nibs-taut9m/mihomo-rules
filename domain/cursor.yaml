@@ -1,0 +1,16 @@
+# 本文件是 cursor 的域名子集，供 behavior: domain、format: mrs 使用。
+# 完整规则（含 IP 与无法写入 mrs 的条目）见 classical/cursor.yaml，behavior: classical，format: yaml。
+# 快照日期：2026-12-11（America/Los_Angeles）
+
+payload:
+  - '+.cursor.com'
+  - '+.cursor.sh'
+  - '+.cursor-cdn.com'
+  - '+.cursorapi.com'
+  - '+.cursorvm.com'
+  - '+.spacex.ai'
+  - 'anysphere-binaries.s3.us-east-1.amazonaws.com'
+  - 'agent-stores.s3.us-east-1.amazonaws.com'
+  - 'agent-stores.s3.amazonaws.com'
+  - 'cursor.blob.core.windows.net'
+  - 'accounts.spacexsi.com'

@@ -3,7 +3,7 @@
 
 这份规则集按软路由 mihomo 配置里用到的 rule-providers 整理，发布在 [nibs-taut9m/mihomo-rules](https://github.com/nibs-taut9m/mihomo-rules)。
 
-快照日期：2026-11-28（America/Los_Angeles）
+快照日期：2026-12-11（America/Los_Angeles）
 
 ## 目录
 
@@ -43,7 +43,8 @@ mihomo 的 `.mrs` 目前只支持 `domain` 和 `ipcidr`，不支持 `classical`�
 - 所有更具体的规则组先匹配；然后是 `cn-domain`、`cn-ip`，再是 `gfw-common`，最后是 `MATCH`（🐟 漏网之鱼）。
 - Apple 更细的组须写在 `apple` 前面，建议顺序：`apple-private-relay`、`apple-intelligence`、`apple-news`、`apple-tv`、`apple-music`、`apns`、`apple-cn`、`apple`。
 - `stun-webrtc`、`ads-trackers` 建议保持在最前并 REJECT。
-- 产品域名（`domain/`）先于各产品的 IP-CIDR（`ipcidr/`）。`bytedance` 域名写在 `x`、`meta` 的 IP 之前。只换远程规则文件、本地仍是「x → telegram → meta → bytedance」这种整组 classical 顺序时，TikTok 还会进 x 或 meta。
+- 产品域名（`domain/`）先于各产品的 IP-CIDR（`ipcidr/`）。`cursor` 紧挨在 `x` 前面。`bytedance` 域名写在 `x`、`meta` 的 IP 之前。只换远程规则文件、本地仍是「x → telegram → meta → bytedance」这种整组 classical 顺序时，TikTok 还会进 x 或 meta。
+- `roblox` 在产品域名段，写在 `cn-domain` 之前。
 - 软路由打开 sniffer，并设 `override-destination: true`（mihomo 1.19 写法在 `config-snippet.yaml`）。该项为 false 时，日志里的 SNI 往往不参与匹配，规则仍看真实目的 IP。不要把 Akamai / Fastly 网段补进 bytedance、x 或 meta。
 - `private-ip` 是 MetaCubeX geoip `private` 的原样备份（`upstream/` 与 `ipcidr/private-ip.*` 都保留 `198.18.0.0/15`）。这段也是常见 Fake-IP，mihomo 默认 `198.18.0.1/16` 落在其中。不要写 `RULE-SET,private-ip,DIRECT`，否则会直连 `198.18.x.x` 并 i/o timeout。片段用 `AND` / `NOT` 排除该段，其余私网地址仍 DIRECT。这是 MetaCube 本地规则，不是远程 provider 能单独完成的。若启用了 `fake-ip-range6`，该前缀落在备份里的 `fc00::/7` 内，把实际前缀同样放进 `NOT`；不要为了 Fake-IP 删掉整段 `fc00::/7`（局域网 ULA）。
 - 引用示例（把仓库名按实际情况替换；下列默认仓库名为 `mihomo-rules`，分支为 `main`）。域名规则在前，x 的 IP 在后：
@@ -74,7 +75,7 @@ rules:
 
 ## Shadowrocket
 
-`shadowrocket/` 提供与 mihomo 规则组同名的 `.list` 文件，由本仓库 2026-11-28（America/Los_Angeles） 快照转换而来，不是新的来源。列表只含匹配条件，不含 `PROXY` / `DIRECT` / `REJECT`；策略请在自己的 Shadowrocket 配置里指定。
+`shadowrocket/` 提供与 mihomo 规则组同名的 `.list` 文件，由本仓库 2026-12-11（America/Los_Angeles） 快照转换而来，不是新的来源。列表只含匹配条件，不含 `PROXY` / `DIRECT` / `REJECT`；策略请在自己的 Shadowrocket 配置里指定。
 
 引用地址（把组名换成实际文件名；分支为 `main`）：
 
@@ -104,6 +105,7 @@ RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowr
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/apple.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/notability.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/bytedance.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/cursor.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/x.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/telegram.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/meta.list,PROXY
@@ -120,6 +122,7 @@ RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowr
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/google.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/discord.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/twitch.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/roblox.list,PROXY
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/cn-domain.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/cn-ip.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/shadowrocket/gfw-common.list,PROXY
@@ -134,6 +137,7 @@ FINAL,PROXY
 - `vpn-by-google` 必须写在 `youtube`、`google` 前面。
 - 所有更具体的规则组先匹配；然后是 `cn-domain`、`cn-ip`，再是 `gfw-common`，最后是 `MATCH`（🐟 漏网之鱼）。
 - Apple 更细的组须写在 `apple` 前面，建议顺序：`apple-private-relay`、`apple-intelligence`、`apple-news`、`apple-tv`、`apple-music`、`apns`、`apple-cn`、`apple`。
+- `cursor` 紧挨在 `x` 前面。`roblox` 在产品域名段，写在 `cn-domain` 之前。
 - `bytedance` 写在 `x`、`meta` 前面。列表里同时有域名和 IP，后写的 TikTok 域名打不过先命中的 x / meta 地址段。telegram 仍紧挨 x、meta。
 - `private-ip.list` 仍是上游 geo 备份的转换，含 `198.18.0.0/15`。mihomo / MetaCube 不要对这段 DIRECT，用 `config-snippet.yaml` 里的 `AND` / `NOT`。
 
