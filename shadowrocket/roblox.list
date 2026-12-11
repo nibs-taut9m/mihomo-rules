@@ -1,0 +1,13 @@
+# Shadowrocket 规则列表：roblox
+# 由 mihomo 规则转换，不是新的来源。
+# 来源：classical/roblox.yaml
+# 快照日期：2026-12-11（America/Los_Angeles）
+# 仓库：https://github.com/nibs-taut9m/mihomo-rules
+# 本列表不含策略（PROXY/DIRECT/REJECT），请在 Shadowrocket 配置的 RULE-SET 中自行指定。
+# DOMAIN: 2
+# DOMAIN-SUFFIX: 2
+# TOTAL: 4
+DOMAIN-SUFFIX,roblox.com
+DOMAIN-SUFFIX,rbxcdn.com
+DOMAIN,cdn.arkoselabs.com
+DOMAIN,roblox-api.arkoselabs.com

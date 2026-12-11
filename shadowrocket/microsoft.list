@@ -1,14 +1,14 @@
 # Shadowrocket 规则列表：microsoft
 # 由 mihomo 规则转换，不是新的来源。
 # 来源：classical/microsoft.yaml
-# 快照日期：2026-11-14（America/Los_Angeles）
+# 快照日期：2026-12-11（America/Los_Angeles）
 # 仓库：https://github.com/nibs-taut9m/mihomo-rules
 # 本列表不含策略（PROXY/DIRECT/REJECT），请在 Shadowrocket 配置的 RULE-SET 中自行指定。
 # DOMAIN: 17
 # DOMAIN-SUFFIX: 108
-# IP-CIDR (IPv4): 32
+# IP-CIDR (IPv4): 30
 # IP-CIDR (IPv6): 51
-# TOTAL: 208
+# TOTAL: 206
 DOMAIN-SUFFIX,microsoft.com
 DOMAIN-SUFFIX,microsoftonline.com
 DOMAIN-SUFFIX,microsoftonline-p.com
@@ -134,7 +134,6 @@ DOMAIN,sway.com
 DOMAIN,www.sway.com
 DOMAIN-SUFFIX,symcb.com
 DOMAIN-SUFFIX,symcd.com
-IP-CIDR,13.107.5.93/32,no-resolve
 IP-CIDR,13.107.6.152/31,no-resolve
 IP-CIDR,13.107.6.171/32,no-resolve
 IP-CIDR,13.107.6.192/32,no-resolve
@@ -147,7 +146,6 @@ IP-CIDR,13.107.140.6/32,no-resolve
 IP-CIDR,20.20.32.0/19,no-resolve
 IP-CIDR,20.190.128.0/18,no-resolve
 IP-CIDR,20.231.128.0/19,no-resolve
-IP-CIDR,23.103.160.0/20,no-resolve
 IP-CIDR,40.92.0.0/15,no-resolve
 IP-CIDR,40.96.0.0/13,no-resolve
 IP-CIDR,40.104.0.0/15,no-resolve
@@ -166,7 +164,7 @@ IP-CIDR,132.245.0.0/16,no-resolve
 IP-CIDR,150.171.32.0/22,no-resolve
 IP-CIDR,150.171.40.0/22,no-resolve
 IP-CIDR,204.79.197.215/32,no-resolve
-IP-CIDR,2603:1006::/40,no-resolve
+IP-CIDR,2603:1006::/36,no-resolve
 IP-CIDR,2603:1006:1400::/40,no-resolve
 IP-CIDR,2603:1006:2000::/48,no-resolve
 IP-CIDR,2603:1007:200::/48,no-resolve

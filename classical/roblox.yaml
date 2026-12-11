@@ -1,0 +1,9 @@
+# mihomo / Clash Meta rule-provider: Roblox
+# 只收录 Roblox 产品域，以及验证码所需的精确 Arkose 主机。
+# 不收录整个 arkoselabs.com，也不收录 AS22697 的地址段。
+# 快照日期：2026-12-11（America/Los_Angeles）。
+payload:
+  - DOMAIN-SUFFIX,roblox.com
+  - DOMAIN-SUFFIX,rbxcdn.com
+  - DOMAIN,cdn.arkoselabs.com
+  - DOMAIN,roblox-api.arkoselabs.com

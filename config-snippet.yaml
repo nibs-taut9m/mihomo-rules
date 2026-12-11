@@ -8,6 +8,7 @@
 # mrs 写不进 DOMAIN-KEYWORD。apple.com.edgekey.net 与 -my.sharepoint.com 在规则里内联。
 # 完整名单仍在 classical/组名.yaml。domain/ 与 ipcidr/ 是其子集。
 # copilot 必须在 github 之前。vpn-by-google 必须在 youtube、google 之前。
+# cursor 紧挨在 x 前面。roblox 在产品域名段、cn-domain 之前。
 # Apple 更细的组须在 apple 之前。stun-webrtc、ads-trackers 保持最前并 REJECT。
 # private-domain / private-ip 走 DIRECT，但 198.18.0.0/15（常见 Fake-IP）不能 DIRECT。
 # 更具体的组先匹配；然后是 cn-domain、cn-ip，再是 gfw-common，最后是 MATCH（🐟 漏网之鱼）。
@@ -205,6 +206,14 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/bytedance.mrs
     path: "./rule_provider/bytedance_ip"
+
+  cursor:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/cursor.mrs
+    path: "./rule_provider/cursor"
 
   x-domain:
     type: http
@@ -406,6 +415,14 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/twitch.mrs
     path: "./rule_provider/twitch"
 
+  roblox:
+    type: http
+    interval: 86400
+    behavior: domain
+    format: mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/roblox.mrs
+    path: "./rule_provider/roblox"
+
   cn-domain:
     type: http
     interval: 86400
@@ -441,7 +458,7 @@ rules:
   # 若启用了 fake-ip-range6，该前缀落在备份的 fc00::/7 里，把实际前缀按同样方式放进 NOT。
   # 不要删整段 fc00::/7，那是局域网 ULA。
   - AND,((RULE-SET,private-ip,no-resolve),(NOT,((IP-CIDR,198.18.0.0/15,no-resolve)))),DIRECT
-  # 产品域名。bytedance 在 x / meta 的 IP 之前（IP 规则见下方）。
+  # 产品域名。cursor 紧挨在 x 前面。bytedance 在 x / meta 的 IP 之前（IP 规则见下方）。
   - RULE-SET,valve-cn,valve-cn,no-resolve
   - RULE-SET,valve-domain,valve
   - RULE-SET,apple-private-relay,🍎 apple-private-relay
@@ -455,6 +472,7 @@ rules:
   - DOMAIN-KEYWORD,apple.com.edgekey.net,🍎 apple
   - RULE-SET,notability,notability
   - RULE-SET,bytedance-domain,🎵 bytedance
+  - RULE-SET,cursor,cursor
   - RULE-SET,x-domain,x
   - RULE-SET,telegram-domain,📲 Telegram
   - RULE-SET,meta-domain,meta
@@ -472,6 +490,7 @@ rules:
   - RULE-SET,google-domain,🍀 Google
   - RULE-SET,discord,discord,no-resolve
   - RULE-SET,twitch,twitch,no-resolve
+  - RULE-SET,roblox,roblox,no-resolve
   # 产品 IP-CIDR。排在全部产品域名之后，避免地址段抢走别的组的主机名。
   - RULE-SET,valve-ip,valve,no-resolve
   - RULE-SET,apns-ip,🍎 apns,no-resolve

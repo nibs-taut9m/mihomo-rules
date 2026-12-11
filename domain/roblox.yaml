@@ -1,0 +1,9 @@
+# 本文件是 roblox 的域名子集，供 behavior: domain、format: mrs 使用。
+# 完整规则（含 IP 与无法写入 mrs 的条目）见 classical/roblox.yaml，behavior: classical，format: yaml。
+# 快照日期：2026-12-11（America/Los_Angeles）
+
+payload:
+  - '+.roblox.com'
+  - '+.rbxcdn.com'
+  - 'cdn.arkoselabs.com'
+  - 'roblox-api.arkoselabs.com'

@@ -1,13 +1,13 @@
 # Shadowrocket 规则列表：ads-trackers
 # 由 mihomo 规则转换，不是新的来源。
 # 来源：classical/ads-trackers.yaml
-# 快照日期：2026-11-14（America/Los_Angeles）
+# 快照日期：2026-12-11（America/Los_Angeles）
 # 仓库：https://github.com/nibs-taut9m/mihomo-rules
 # 本列表不含策略（PROXY/DIRECT/REJECT），请在 Shadowrocket 配置的 RULE-SET 中自行指定。
 # DOMAIN: 9
-# DOMAIN-SUFFIX: 339
+# DOMAIN-SUFFIX: 340
 # IP-CIDR (IPv4): 1
-# TOTAL: 349
+# TOTAL: 350
 DOMAIN-SUFFIX,google-analytics.com
 DOMAIN-SUFFIX,googleadservices.com
 DOMAIN-SUFFIX,googlesyndication.com
@@ -356,4 +356,5 @@ DOMAIN-SUFFIX,lofter.httpdns.c.163.com
 DOMAIN-SUFFIX,music.httpdns.c.163.com
 DOMAIN-SUFFIX,crashlytics.com
 DOMAIN-SUFFIX,mobilefuse.com
+DOMAIN-SUFFIX,app-analytics-services.com
 IP-CIDR,203.107.1.0/24,no-resolve

@@ -12,7 +12,7 @@
 # 未整包收录 Activision/Blizzard/King/Bethesda；收录 Xbox/Game Pass 与 Minecraft/Mojang 官方域。
 # bat.bing.com / ads.microsoft.com 等广告像素见 ads-trackers.yaml（REJECT 优先）。
 # sharepoint.com / sharepointonline.com 保留在本组（SharePoint 站点集合）；OneDrive 个人库形态见 onedrive.yaml。
-# 抓取日期：2026-11-14（America/Los_Angeles）。
+# 抓取日期：2026-12-11（America/Los_Angeles）。
 payload:
   # Microsoft 官方产品域（含 M365 端点中的非云客户 URL、LinkedIn、Xbox）。Copilot、GitHub、OneDrive 和中国区专用主机见对应文件。
   - DOMAIN-SUFFIX,microsoft.com
@@ -142,7 +142,6 @@ payload:
   - DOMAIN-SUFFIX,symcd.com
 
   # Microsoft 365 官方服务 IP（非 Azure 客户段；GitHub /meta 地址见 github.yaml）
-  - IP-CIDR,13.107.5.93/32
   - IP-CIDR,13.107.6.152/31
   - IP-CIDR,13.107.6.171/32
   - IP-CIDR,13.107.6.192/32
@@ -155,7 +154,6 @@ payload:
   - IP-CIDR,20.20.32.0/19
   - IP-CIDR,20.190.128.0/18
   - IP-CIDR,20.231.128.0/19
-  - IP-CIDR,23.103.160.0/20
   - IP-CIDR,40.92.0.0/15
   - IP-CIDR,40.96.0.0/13
   - IP-CIDR,40.104.0.0/15
@@ -174,7 +172,7 @@ payload:
   - IP-CIDR,150.171.32.0/22
   - IP-CIDR,150.171.40.0/22
   - IP-CIDR,204.79.197.215/32
-  - IP-CIDR6,2603:1006::/40
+  - IP-CIDR6,2603:1006::/36
   - IP-CIDR6,2603:1006:1400::/40
   - IP-CIDR6,2603:1006:2000::/48
   - IP-CIDR6,2603:1007:200::/48

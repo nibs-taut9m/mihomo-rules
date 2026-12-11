@@ -7,7 +7,7 @@
 # 对位于第一方根域下的像素使用精确后缀（如 ads.tiktok.com、bat.bing.com、analytics.twitter.com），
 # 这样 REJECT 优先命中像素，而不必拒绝整个 tiktok.com / bing.com / twitter.com。
 # OneTrust 等同意管理平台未收录，以免大面积破坏 cookie 横幅。
-# 抓取日期：2026-11-14（America/Los_Angeles）。
+# 抓取日期：2026-12-11（America/Los_Angeles）。
 payload:
   # 主流广告网络、交换、归因与追踪域
   - DOMAIN-SUFFIX,google-analytics.com
@@ -364,4 +364,5 @@ payload:
   - DOMAIN-SUFFIX,music.httpdns.c.163.com
   - DOMAIN-SUFFIX,crashlytics.com
   - DOMAIN-SUFFIX,mobilefuse.com
+  - DOMAIN-SUFFIX,app-analytics-services.com
   - IP-CIDR,203.107.1.0/24

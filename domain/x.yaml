@@ -1,6 +1,6 @@
 # 本文件是 x 的域名子集，供 behavior: domain、format: mrs 使用。
 # 完整规则（含 IP 与无法写入 mrs 的条目）见 classical/x.yaml，behavior: classical，format: yaml。
-# 快照日期：2026-11-14（America/Los_Angeles）
+# 快照日期：2026-12-11（America/Los_Angeles）
 
 payload:
   - '+.x.com'
@@ -23,16 +23,6 @@ payload:
   - '+.grok.com'
   - '+.x.ai'
   - '+.grokipedia.com'
-  - '+.cursor.com'
-  - '+.cursor.sh'
-  - '+.cursor-cdn.com'
-  - '+.cursorapi.com'
-  - '+.cursorvm.com'
-  - '+.spacex.ai'
-  - 'anysphere-binaries.s3.us-east-1.amazonaws.com'
-  - 'agent-stores.s3.us-east-1.amazonaws.com'
-  - 'agent-stores.s3.amazonaws.com'
-  - 'cursor.blob.core.windows.net'
   - '+.twimg.co'
   - '+.twimg.org'
   - '+.twitter.jp'

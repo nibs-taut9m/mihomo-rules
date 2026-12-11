@@ -1,0 +1,17 @@
+# mihomo / Clash Meta rule-provider: Cursor
+# 从 x 拆出的 Cursor 域名，以及 Grok Bot / Cursor 账户域 accounts.spacexsi.com。
+# Cursor 域名与精确 S3/Azure 主机来自官方 https://cursor.com/docs/enterprise/network-configuration 。
+# grok.com、x.ai、grokipedia.com 与 x 的 IP 仍留在 x.yaml。
+# 快照日期：2026-12-11（America/Los_Angeles）。
+payload:
+  - DOMAIN-SUFFIX,cursor.com
+  - DOMAIN-SUFFIX,cursor.sh
+  - DOMAIN-SUFFIX,cursor-cdn.com
+  - DOMAIN-SUFFIX,cursorapi.com
+  - DOMAIN-SUFFIX,cursorvm.com
+  - DOMAIN-SUFFIX,spacex.ai
+  - DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com
+  - DOMAIN,agent-stores.s3.us-east-1.amazonaws.com
+  - DOMAIN,agent-stores.s3.amazonaws.com
+  - DOMAIN,cursor.blob.core.windows.net
+  - DOMAIN,accounts.spacexsi.com

@@ -1,8 +1,8 @@
 本清单记录仓库各规则组的规模快照。
-快照日期：2026-11-28（America/Los_Angeles）
+快照日期：2026-12-11（America/Los_Angeles）
 
 - stun-webrtc: classical=27 lines, domain=11, ipcidr=0, skipped=0
-- ads-trackers: classical=367 lines, domain=348, ipcidr=1, skipped=0
+- ads-trackers: classical=368 lines, domain=349, ipcidr=1, skipped=0
 - valve-cn: classical=34 lines, domain=14, ipcidr=0, skipped=0
 - valve: classical=70 lines, domain=43, ipcidr=15, skipped=0
 - apple-private-relay: classical=13 lines, domain=3, ipcidr=0, skipped=0
@@ -13,26 +13,28 @@
 - apns: classical=30 lines, domain=6, ipcidr=9, skipped=0
 - apple-cn: classical=99 lines, domain=63, ipcidr=0, skipped=0
 - apple: classical=50 lines, domain=21, ipcidr=10, skipped=1
-- x: classical=66 lines, domain=35, ipcidr=17, skipped=0
+- cursor: classical=17 lines, domain=11, ipcidr=0, skipped=0
+- x: classical=55 lines, domain=25, ipcidr=17, skipped=0
 - telegram: classical=38 lines, domain=14, ipcidr=14, skipped=0
-- meta: classical=170 lines, domain=38, ipcidr=120, skipped=0
-- bytedance: classical=219 lines, domain=35, ipcidr=173, skipped=0
+- meta: classical=173 lines, domain=38, ipcidr=123, skipped=0
+- bytedance: classical=235 lines, domain=35, ipcidr=189, skipped=0
 - crypto: classical=58 lines, domain=43, ipcidr=0, skipped=0
 - github: classical=350 lines, domain=180, ipcidr=151, skipped=0
 - anthropic: classical=23 lines, domain=9, ipcidr=3, skipped=0
-- openai: classical=446 lines, domain=24, ipcidr=411, skipped=0
+- openai: classical=906 lines, domain=24, ipcidr=871, skipped=0
 - copilot: classical=39 lines, domain=20, ipcidr=0, skipped=0
 - onedrive: classical=40 lines, domain=18, ipcidr=0, skipped=1
 - microsoft-cn: classical=194 lines, domain=100, ipcidr=67, skipped=0
-- microsoft: classical=227 lines, domain=125, ipcidr=83, skipped=0
+- microsoft: classical=225 lines, domain=125, ipcidr=81, skipped=0
 - youtube: classical=193 lines, domain=176, ipcidr=0, skipped=0
 - google: classical=674 lines, domain=257, ipcidr=395, skipped=0
 - notability: classical=18 lines, domain=2, ipcidr=0, skipped=0
 - discord: classical=33 lines, domain=23, ipcidr=0, skipped=0
 - twitch: classical=15 lines, domain=8, ipcidr=0, skipped=0
+- roblox: classical=9 lines, domain=4, ipcidr=0, skipped=0
 - gfw-common: classical=142 lines, domain=133, ipcidr=0, skipped=0
 - fakeipfilter-domain (geo backup): domain items=140 official mrs copied
-- cn-domain (geo backup): domain items=107783 official mrs copied
+- cn-domain (geo backup): domain items=106259 official mrs copied
 - private-domain (geo backup): domain items=132 official mrs copied
 - private-ip (geo backup): ipcidr items=28 official mrs copied
-- cn-ip (geo backup): ipcidr items=9665 official mrs copied
+- cn-ip (geo backup): ipcidr items=5424 official mrs copied
