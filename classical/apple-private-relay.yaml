@@ -5,9 +5,12 @@
 # 切勿把 Private Relay 的 egress-ip-ranges.csv（出口地址）写入客户端分流：那是中继出口，不是你的设备要连接的入口。
 # Apple 不公布这些入口的稳定 CNAME / 专用 IP 列表；未收录未在官方文档中列出的别名。
 # 因 icloud.com 后缀位于 apple.yaml，本文件必须排在 apple.yaml 之前才能单独命中这三条主机。
-# 抓取日期：2026-11-14（America/Los_Angeles）。
+# 抓取日期：2026-12-15（America/Los_Angeles）。
 payload:
   # 官方 Private Relay 入口主机（精确匹配，避免覆盖整个 icloud.com）
   - DOMAIN,mask.icloud.com
   - DOMAIN,mask-h2.icloud.com
   - DOMAIN,mask-api.icloud.com
+  # 2026-12-15 Lin：Safe Browsing 相关主机并入本组（须排在 apple 之前，避免被 apple 截胡）
+  - DOMAIN-SUFFIX,safebrowsing.apple
+  - DOMAIN,safebrowsing.g.applimg.com

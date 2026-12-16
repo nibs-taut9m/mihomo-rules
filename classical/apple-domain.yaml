@@ -1,0 +1,29 @@
+# apple 的域名子集，含 DOMAIN-KEYWORD。供 behavior: classical 引用，避免在 rules 里内联单条域名。
+# IP 仍只在 ipcidr/apple.yaml。不要把本文件当成含 IP 的完整 classical/apple.yaml。
+payload:
+  # 其余官方产品与服务域（中国大陆专属后缀见 apple-cn.yaml；News / TV / Music 官方站点见对应专用组）
+  - DOMAIN-SUFFIX,apple.com
+  - DOMAIN-SUFFIX,icloud.com
+  - DOMAIN-SUFFIX,icloud-content.com
+  - DOMAIN-SUFFIX,cdn-apple.com
+  - DOMAIN-SUFFIX,mzstatic.com
+  - DOMAIN-SUFFIX,aaplimg.com
+  - DOMAIN-SUFFIX,apple-dns.net
+  - DOMAIN-SUFFIX,apple-cloudkit.com
+  - DOMAIN-SUFFIX,apple-livephotoskit.com
+  - DOMAIN-SUFFIX,apple-mapkit.com
+  - DOMAIN-SUFFIX,itunes.com
+  - DOMAIN-SUFFIX,appleschoolcontent.com
+  - DOMAIN-SUFFIX,axm-usercontent-apple.com
+  - DOMAIN-SUFFIX,me.com
+  - DOMAIN-SUFFIX,mac.com
+  - DOMAIN-SUFFIX,shazam.com
+  # 不在上述后缀内的官方主机（Associated Domains、101555 运营商更新 CNAME；PCC 中转见 apple-intelligence.yaml）
+  - DOMAIN,app-site-association.networking.apple
+  - DOMAIN,appldnld.apple.com.edgesuite.net
+
+  # 还包括可在 QuixoticHeart/rule-set（ruleset 6864f3e1116f，2026-11-14）中核验的官方域：
+  - DOMAIN,tv.applemusic.com
+  - DOMAIN-SUFFIX,appsto.re
+  - DOMAIN-KEYWORD,apple.com.edgekey.net
+  # 101555 官方地址空间 + AS714 中超出该短名单的聚合前缀

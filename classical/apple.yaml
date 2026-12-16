@@ -9,7 +9,7 @@
 #   apple-cn.yaml（apple.com.cn、icloud.com.cn、apzones.com 等中国大陆专属域）。
 # 请把上述各组排在本文件之前，否则 DOMAIN-SUFFIX,apple.com / icloud.com 或 17.0.0.0/8 会先命中兜底策略。
 # 切勿使用 Private Relay egress-ip-ranges.csv。本文件含 17.0.0.0/8，会覆盖 APNs 等更小网段，这是有意的兜底。
-# 抓取日期：2026-11-28（America/Los_Angeles）。
+# 抓取日期：2026-12-15（America/Los_Angeles）。
 payload:
   # 其余官方产品与服务域（中国大陆专属后缀见 apple-cn.yaml；News / TV / Music 官方站点见对应专用组）
   - DOMAIN-SUFFIX,apple.com
@@ -29,7 +29,6 @@ payload:
   - DOMAIN-SUFFIX,mac.com
   - DOMAIN-SUFFIX,shazam.com
   # 不在上述后缀内的官方主机（Associated Domains、101555 运营商更新 CNAME；PCC 中转见 apple-intelligence.yaml）
-  - DOMAIN,token.safebrowsing.apple
   - DOMAIN,app-site-association.networking.apple
   - DOMAIN,appldnld.apple.com.edgesuite.net
 
