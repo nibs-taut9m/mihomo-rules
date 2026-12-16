@@ -2,12 +2,14 @@
 # 高质量可维护集：以主流广告网络、数据经纪、MMP、分析像素的公司根域为主。
 # 交叉核对：v2fly category-ads / category-ads-all、Peter Lowe 广告主机列表的公司根域，只收录能确认的网络，不是 10 万条子域转储。
 # 刻意不收录：facebook.com / facebook.net / instagram.com（Meta 应用依赖，留在 meta.yaml）；
-# google.com（搜索本体，留在 google.yaml）、youtube.com（视频本体，留在 youtube.yaml）；
-# sentry.io / datadog / intercom / stripe（ChatGPT 官方 allowlist 依赖，全局拒绝会打断客户端）。
+# google.com（搜索本体，留在 google.yaml）、youtube.com（视频本体，已并入 google.yaml）。
+# datadog / intercom / stripe 仍不收录（ChatGPT 官方 allowlist 依赖，全局拒绝会打断客户端）。
+# 2026-12-15 Lin 要求将 sentry.io 加入本组 REJECT（拦截海外应用崩溃与遥测上报，避免跌入直连兜底泄露本地 IP）；
+# 此前因 ChatGPT allowlist 依赖曾刻意排除 sentry.io。openai.yaml 仍保留 ingest 精确主机以便更具体组先命中。
 # 对位于第一方根域下的像素使用精确后缀（如 ads.tiktok.com、bat.bing.com、analytics.twitter.com），
 # 这样 REJECT 优先命中像素，而不必拒绝整个 tiktok.com / bing.com / twitter.com。
 # OneTrust 等同意管理平台未收录，以免大面积破坏 cookie 横幅。
-# 抓取日期：2026-12-11（America/Los_Angeles）。
+# 抓取日期：2026-12-15（America/Los_Angeles）。
 payload:
   # 主流广告网络、交换、归因与追踪域
   - DOMAIN-SUFFIX,google-analytics.com
@@ -319,7 +321,6 @@ payload:
   - DOMAIN-SUFFIX,dns.qiyipic.iqiyi.com
   - DOMAIN-SUFFIX,dns.weibo.cn
   - DOMAIN-SUFFIX,dns.weixin.qq.com
-  - DOMAIN-SUFFIX,dns.weixin.qq.com.cn
   - DOMAIN-SUFFIX,doh.iqiyi.com
   - DOMAIN-SUFFIX,doh.ptqy.gitv.tv
   - DOMAIN-SUFFIX,dotserver.douyucdn.cn
@@ -362,6 +363,7 @@ payload:
   - DOMAIN-SUFFIX,httpsdns.baidu.com
   - DOMAIN-SUFFIX,lofter.httpdns.c.163.com
   - DOMAIN-SUFFIX,music.httpdns.c.163.com
+  - DOMAIN-SUFFIX,sentry.io
   - DOMAIN-SUFFIX,crashlytics.com
   - DOMAIN-SUFFIX,mobilefuse.com
   - DOMAIN-SUFFIX,app-analytics-services.com

@@ -5,12 +5,12 @@
 # 命中 TikTok。tiktokcdn-us.com 等经常落在 Akamai / Fastly，不在 bytedance 官方网段里，
 # 也不能把这些 CDN 网段写进 bytedance。域名规则必须排在 x / meta 的 IP 之前。
 # 只更新远程规则文件不够。MetaCube 本地要换成下面的规则顺序，并打开 sniffer。
-# mrs 写不进 DOMAIN-KEYWORD。apple.com.edgekey.net 与 -my.sharepoint.com 在规则里内联。
+# DOMAIN-KEYWORD 写不进 mrs。apple-domain 与 onedrive 改引用 classical yaml，rules 里不内联单条域名。
 # 完整名单仍在 classical/组名.yaml。domain/ 与 ipcidr/ 是其子集。
-# copilot 必须在 github 之前。vpn-by-google 必须在 youtube、google 之前。
+# copilot 必须在 github 之前。vpn-by-google 必须在 google 之前（youtube 已并入 google）。
 # cursor 紧挨在 x 前面。roblox 在产品域名段、cn-domain 之前。
 # Apple 更细的组须在 apple 之前。stun-webrtc、ads-trackers 保持最前并 REJECT。
-# private-domain / private-ip 走 DIRECT，但 198.18.0.0/15（常见 Fake-IP）不能 DIRECT。
+# private-domain 走 DIRECT。private-ip 引用去掉 198.18.0.0/15 的 private-ip-direct，避免 Fake-IP 被直连。
 # 更具体的组先匹配；然后是 cn-domain、cn-ip，再是 gfw-common，最后是 MATCH（🐟 漏网之鱼）。
 
 # 软路由日志里的主机名经常只是嗅探到的 SNI。override-destination 为 false 时，
@@ -20,6 +20,8 @@ sniffer:
   enable: true
   parse-pure-ip: true
   override-destination: true
+  skip-domain:
+    - marscdnbypass-wxapp.tc.qq.com
   sniff:
     TLS:
       ports: [443, 8443]
@@ -70,13 +72,13 @@ rule-providers:
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/private-domain.mrs
     path: "./rule_provider/private_domain"
 
-  # MetaCubeX geoip private 的原样备份，含 198.18.0.0/15。不要改 upstream/ 里的官方副本。
+  # 引用已去掉 198.18.0.0/15 的 private-ip-direct。官方原样备份仍在 ipcidr/private-ip.yaml 与 upstream/，不要改。
   private-ip:
     type: http
     interval: 86400
     behavior: ipcidr
     format: mrs
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/private-ip.mrs
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/ipcidr/private-ip-direct.mrs
     path: "./rule_provider/private_ip"
 
   valve-cn:
@@ -170,9 +172,9 @@ rule-providers:
   apple-domain:
     type: http
     interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/apple.mrs
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/apple-domain.yaml
     path: "./rule_provider/apple_domain"
 
   apple-ip:
@@ -330,9 +332,9 @@ rule-providers:
   onedrive:
     type: http
     interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/onedrive.mrs
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/classical/onedrive.yaml
     path: "./rule_provider/onedrive"
 
   microsoft-cn-domain:
@@ -374,14 +376,6 @@ rule-providers:
     format: mrs
     url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/vpn-by-google.mrs
     path: "./rule_provider/vpn_by_google"
-
-  youtube:
-    type: http
-    interval: 86400
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/nibs-taut9m/mihomo-rules/main/domain/youtube.mrs
-    path: "./rule_provider/youtube"
 
   google-domain:
     type: http
@@ -452,12 +446,9 @@ rules:
   - RULE-SET,ads-trackers-domain,REJECT
   - RULE-SET,ads-trackers-ip,REJECT,no-resolve
   - RULE-SET,private-domain,DIRECT
-  # private-ip 备份含 198.18.0.0/15。这段也是常见 Fake-IP（mihomo 默认 198.18.0.1/16 落在其中）。
-  # 命中 DIRECT 时会去拨号 198.18.x.x，出现 i/o timeout。上游备份不改，本地用 NOT 排除。
-  # AND 规则本身不能再写 no-resolve；no-resolve 写在里面的 RULE-SET 和 IP-CIDR 上。
-  # 若启用了 fake-ip-range6，该前缀落在备份的 fc00::/7 里，把实际前缀按同样方式放进 NOT。
-  # 不要删整段 fc00::/7，那是局域网 ULA。
-  - AND,((RULE-SET,private-ip,no-resolve),(NOT,((IP-CIDR,198.18.0.0/15,no-resolve)))),DIRECT
+  # private-ip 这里引用 private-ip-direct，已去掉 198.18.0.0/15，避免 Fake-IP 被直连。
+  # 官方备份 ipcidr/private-ip.yaml 仍保留 198.18.0.0/15。
+  - RULE-SET,private-ip,DIRECT,no-resolve
   # 产品域名。cursor 紧挨在 x 前面。bytedance 在 x / meta 的 IP 之前（IP 规则见下方）。
   - RULE-SET,valve-cn,valve-cn,no-resolve
   - RULE-SET,valve-domain,valve
@@ -469,7 +460,6 @@ rules:
   - RULE-SET,apns-domain,🍎 apns
   - RULE-SET,apple-cn,🍎 apple-cn
   - RULE-SET,apple-domain,🍎 apple
-  - DOMAIN-KEYWORD,apple.com.edgekey.net,🍎 apple
   - RULE-SET,notability,notability
   - RULE-SET,bytedance-domain,🎵 bytedance
   - RULE-SET,cursor,cursor
@@ -482,11 +472,9 @@ rules:
   - RULE-SET,anthropic-domain,anthropic
   - RULE-SET,openai-domain,openai
   - RULE-SET,onedrive,🐬 onedrive
-  - DOMAIN-KEYWORD,-my.sharepoint.com,🐬 onedrive
   - RULE-SET,microsoft-cn-domain,microsoft-cn
   - RULE-SET,microsoft-domain,microsoft
   - RULE-SET,vpn-by-google,🍀 VPN by Google,no-resolve
-  - RULE-SET,youtube,📹 youtube,no-resolve
   - RULE-SET,google-domain,🍀 Google
   - RULE-SET,discord,discord,no-resolve
   - RULE-SET,twitch,twitch,no-resolve

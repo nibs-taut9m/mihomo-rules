@@ -1,14 +1,14 @@
 # Shadowrocket 规则列表：github
 # 由 mihomo 规则转换，不是新的来源。
 # 来源：classical/github.yaml
-# 快照日期：2026-11-23（America/Los_Angeles）
+# 快照日期：2026-12-14（America/Los_Angeles）
 # 仓库：https://github.com/nibs-taut9m/mihomo-rules
 # 本列表不含策略（PROXY/DIRECT/REJECT），请在 Shadowrocket 配置的 RULE-SET 中自行指定。
 # DOMAIN: 150
 # DOMAIN-SUFFIX: 30
-# IP-CIDR (IPv4): 149
+# IP-CIDR (IPv4): 169
 # IP-CIDR (IPv6): 2
-# TOTAL: 331
+# TOTAL: 351
 DOMAIN-SUFFIX,github.com
 DOMAIN-SUFFIX,githubassets.com
 DOMAIN-SUFFIX,githubusercontent.com
@@ -217,6 +217,8 @@ IP-CIDR,4.228.31.144/31,no-resolve
 IP-CIDR,4.228.31.149/32,no-resolve
 IP-CIDR,4.228.31.150/32,no-resolve
 IP-CIDR,4.228.31.152/31,no-resolve
+IP-CIDR,4.232.238.80/28,no-resolve
+IP-CIDR,4.232.238.192/27,no-resolve
 IP-CIDR,4.234.31.32/28,no-resolve
 IP-CIDR,4.234.31.128/28,no-resolve
 IP-CIDR,4.234.47.112/28,no-resolve
@@ -232,6 +234,11 @@ IP-CIDR,4.249.131.164/32,no-resolve
 IP-CIDR,4.249.131.166/31,no-resolve
 IP-CIDR,9.234.98.160/27,no-resolve
 IP-CIDR,9.234.106.48/28,no-resolve
+IP-CIDR,9.235.28.112/28,no-resolve
+IP-CIDR,9.235.30.16/28,no-resolve
+IP-CIDR,9.235.30.32/28,no-resolve
+IP-CIDR,9.235.83.0/28,no-resolve
+IP-CIDR,9.235.100.0/28,no-resolve
 IP-CIDR,20.6.7.16/28,no-resolve
 IP-CIDR,20.26.58.32/28,no-resolve
 IP-CIDR,20.26.68.64/28,no-resolve
@@ -280,6 +287,10 @@ IP-CIDR,20.207.73.85/32,no-resolve
 IP-CIDR,20.207.73.86/32,no-resolve
 IP-CIDR,20.207.73.89/32,no-resolve
 IP-CIDR,20.208.89.80/28,no-resolve
+IP-CIDR,20.208.91.0/28,no-resolve
+IP-CIDR,20.215.35.144/28,no-resolve
+IP-CIDR,20.215.35.160/27,no-resolve
+IP-CIDR,20.215.35.192/27,no-resolve
 IP-CIDR,20.217.135.0/31,no-resolve
 IP-CIDR,20.217.135.4/31,no-resolve
 IP-CIDR,20.217.135.9/32,no-resolve
@@ -316,7 +327,11 @@ IP-CIDR,52.175.140.176/32,no-resolve
 IP-CIDR,57.155.223.240/28,no-resolve
 IP-CIDR,57.166.80.144/28,no-resolve
 IP-CIDR,74.158.248.0/28,no-resolve
+IP-CIDR,74.161.57.176/28,no-resolve
 IP-CIDR,74.161.79.192/28,no-resolve
+IP-CIDR,134.112.42.64/28,no-resolve
+IP-CIDR,134.112.58.144/28,no-resolve
+IP-CIDR,134.112.58.160/27,no-resolve
 IP-CIDR,135.234.59.224/28,no-resolve
 IP-CIDR,135.235.149.144/28,no-resolve
 IP-CIDR,138.91.182.224/32,no-resolve
@@ -327,7 +342,11 @@ IP-CIDR,172.130.45.112/28,no-resolve
 IP-CIDR,172.130.99.48/28,no-resolve
 IP-CIDR,172.130.153.16/28,no-resolve
 IP-CIDR,172.130.201.80/28,no-resolve
+IP-CIDR,172.131.120.80/28,no-resolve
+IP-CIDR,172.134.53.0/28,no-resolve
+IP-CIDR,172.134.120.128/28,no-resolve
 IP-CIDR,172.139.64.112/28,no-resolve
+IP-CIDR,172.170.96.144/28,no-resolve
 IP-CIDR,172.182.252.128/32,no-resolve
 IP-CIDR,172.182.252.130/32,no-resolve
 IP-CIDR,172.182.252.133/32,no-resolve
@@ -336,6 +355,7 @@ IP-CIDR,172.182.252.136/31,no-resolve
 IP-CIDR,172.184.222.112/28,no-resolve
 IP-CIDR,172.194.155.208/28,no-resolve
 IP-CIDR,172.194.218.192/28,no-resolve
+IP-CIDR,172.213.77.160/28,no-resolve
 IP-CIDR,185.199.108.0/22,no-resolve
 IP-CIDR,192.30.252.0/22,no-resolve
 IP-CIDR,2606:50c0::/32,no-resolve

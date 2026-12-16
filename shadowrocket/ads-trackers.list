@@ -1,7 +1,7 @@
 # Shadowrocket 规则列表：ads-trackers
 # 由 mihomo 规则转换，不是新的来源。
 # 来源：classical/ads-trackers.yaml
-# 快照日期：2026-12-11（America/Los_Angeles）
+# 快照日期：2026-12-15（America/Los_Angeles）
 # 仓库：https://github.com/nibs-taut9m/mihomo-rules
 # 本列表不含策略（PROXY/DIRECT/REJECT），请在 Shadowrocket 配置的 RULE-SET 中自行指定。
 # DOMAIN: 9
@@ -311,7 +311,6 @@ DOMAIN-SUFFIX,dns.jd.com
 DOMAIN-SUFFIX,dns.qiyipic.iqiyi.com
 DOMAIN-SUFFIX,dns.weibo.cn
 DOMAIN-SUFFIX,dns.weixin.qq.com
-DOMAIN-SUFFIX,dns.weixin.qq.com.cn
 DOMAIN-SUFFIX,doh.iqiyi.com
 DOMAIN-SUFFIX,doh.ptqy.gitv.tv
 DOMAIN-SUFFIX,dotserver.douyucdn.cn
@@ -354,6 +353,7 @@ DOMAIN-SUFFIX,httpdnsvip.meituan.com
 DOMAIN-SUFFIX,httpsdns.baidu.com
 DOMAIN-SUFFIX,lofter.httpdns.c.163.com
 DOMAIN-SUFFIX,music.httpdns.c.163.com
+DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,crashlytics.com
 DOMAIN-SUFFIX,mobilefuse.com
 DOMAIN-SUFFIX,app-analytics-services.com
