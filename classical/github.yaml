@@ -10,7 +10,7 @@
 # 不收录 GitLab / Gitee / GitBook，也不使用过宽的 DOMAIN-KEYWORD,github。
 # Azure Blob 只写官方 /meta 公布的具体存储账户，不用 *.blob.core.windows.net 通配。
 # 还包括可在 QuixoticHeart/rule-set 的 meta/gits.list 中核验的官方产品域。
-# 抓取日期：2026-12-14（America/Los_Angeles）。
+# 抓取日期：2026-12-28（America/Los_Angeles）。
 payload:
   # GitHub 官方产品域（/meta domains.website 及官方附属域）
   - DOMAIN-SUFFIX,github.com
@@ -197,6 +197,7 @@ payload:
   - DOMAIN,github-production-upload-manifest-file-7fdce7.s3.amazonaws.com
   - DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com
   # GitHub /meta 服务目的地址（已聚合；不含 actions / codespaces / copilot）
+  - IP-CIDR,4.149.56.144/28
   - IP-CIDR,4.149.173.80/28
   - IP-CIDR,4.158.254.48/28
   - IP-CIDR,4.159.108.160/28
@@ -241,6 +242,7 @@ payload:
   - IP-CIDR,4.249.131.164/32
   - IP-CIDR,4.249.131.166/31
   - IP-CIDR,9.234.98.160/27
+  - IP-CIDR,9.234.105.0/28
   - IP-CIDR,9.234.106.48/28
   - IP-CIDR,9.235.28.112/28
   - IP-CIDR,9.235.30.16/28
@@ -312,6 +314,7 @@ payload:
   - IP-CIDR,20.250.119.68/32
   - IP-CIDR,20.250.119.72/31
   - IP-CIDR,20.254.76.112/28
+  - IP-CIDR,40.78.161.32/28
   - IP-CIDR,40.121.125.32/28
   - IP-CIDR,40.121.125.128/26
   - IP-CIDR,40.121.125.192/27
@@ -337,6 +340,7 @@ payload:
   - IP-CIDR,74.158.248.0/28
   - IP-CIDR,74.161.57.176/28
   - IP-CIDR,74.161.79.192/28
+  - IP-CIDR,134.33.86.160/28
   - IP-CIDR,134.112.42.64/28
   - IP-CIDR,134.112.58.144/28
   - IP-CIDR,134.112.58.160/27
@@ -354,6 +358,7 @@ payload:
   - IP-CIDR,172.134.53.0/28
   - IP-CIDR,172.134.120.128/28
   - IP-CIDR,172.139.64.112/28
+  - IP-CIDR,172.170.1.32/28
   - IP-CIDR,172.170.96.144/28
   - IP-CIDR,172.182.252.128/32
   - IP-CIDR,172.182.252.130/32

@@ -4,7 +4,7 @@
 # 未整包收录抖音/今日头条/西瓜等国内消费应用及火山引擎客户云，以免把大量国内直连流量打进代理。
 # CapCut、Lark 国际版（larksuite.com）作为明确的海外产品域收录；飞书国内域未收录。
 # analytics.tiktok.com / ads.tiktok.com 的拦截见 ads-trackers.yaml（精确主机，REJECT 优先）。
-# 抓取日期：2026-12-11（America/Los_Angeles）。
+# 抓取日期：2026-12-28（America/Los_Angeles）。
 payload:
   # TikTok 官方及品牌域名
   - DOMAIN-SUFFIX,tiktok.com
@@ -136,8 +136,9 @@ payload:
   - IP-CIDR,101.45.25.0/24
   - IP-CIDR,101.45.27.0/24
   - IP-CIDR,101.45.28.0/24
-  - IP-CIDR,101.45.30.0/24
+  - IP-CIDR,101.45.30.0/23
   - IP-CIDR,101.45.33.0/24
+  - IP-CIDR,101.45.34.0/24
   - IP-CIDR,101.45.128.0/19
   - IP-CIDR,101.45.192.0/22
   - IP-CIDR,101.45.198.0/23
