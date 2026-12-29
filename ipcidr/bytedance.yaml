@@ -1,6 +1,6 @@
 # 本文件是 bytedance 的 IP 子集，供 behavior: ipcidr、format: mrs 使用。
 # 完整规则见 classical/bytedance.yaml，behavior: classical，format: yaml。
-# 快照日期：2026-12-11（America/Los_Angeles）
+# 快照日期：2026-12-28（America/Los_Angeles）
 
 payload:
   - '71.18.1.0/24'
@@ -95,8 +95,9 @@ payload:
   - '101.45.25.0/24'
   - '101.45.27.0/24'
   - '101.45.28.0/24'
-  - '101.45.30.0/24'
+  - '101.45.30.0/23'
   - '101.45.33.0/24'
+  - '101.45.34.0/24'
   - '101.45.128.0/19'
   - '101.45.192.0/22'
   - '101.45.198.0/23'
